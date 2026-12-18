@@ -103,4 +103,25 @@ public static class Actions
         player.Heal(2);
         return "Вы отдохнули. Здоровье: " + player.Health + ".";
     }
+
+    // Продажа предмета номер number торговцу за половину цены (вниз). Только на клетке $.
+    public static string Sell(Game game, int number)
+    {
+        Player player = game.Player;
+        if (!game.Map.IsShop(player.X, player.Y))
+            return "Торговца здесь нет. Он стоит на клетке $.";
+
+        int index = number - 1;
+        Item item = player.Bag.Get(index);
+        if (item == null)
+            return "В сумке нет предмета с номером " + number + ".";
+
+        if (item.Kind == Item.Key)
+            return "Ключ продать нельзя.";
+
+        int price = item.Price / 2;
+        player.Bag.RemoveAt(index);
+        player.AddGold(price);
+        return "Вы продали: " + item.Name + " за " + price + " зол.";
+    }
 }
