@@ -87,4 +87,25 @@ public static class Renderer
 
         return text;
     }
+
+    public static string MonstersText(Game game)
+    {
+        string list = "";
+
+        for (int i = 0; i < game.Monsters.Length; i++)
+        {
+            Monster monster = game.Monsters[i];
+            if (!monster.IsAlive)
+                continue;
+
+            if (list != "")
+                list += "; ";
+            list += monster.Name + " (" + monster.X + ", " + monster.Y + ") " + monster.Health + " HP";
+        }
+
+        if (list == "")
+            return "Монстров не осталось.";
+
+        return "Монстры: " + list + ".";
+    }
 }

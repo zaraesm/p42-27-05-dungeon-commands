@@ -48,6 +48,7 @@ public class Game
             case "sell": message = Actions.Sell(this, number); break;
 
             case "i": return Renderer.BagText(Player);
+            case "monsters": return Renderer.MonstersText(this);
             case "shop": return Renderer.ShopText(Shop);
             case "help": return Commands.Help;
             default: return "Неизвестная команда. Введите help.";
