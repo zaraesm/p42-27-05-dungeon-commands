@@ -5,6 +5,7 @@ public static class Commands
     public const string Help =
         "Команды: w — вверх, s — вниз, a — влево, d — вправо; " +
         "i — сумка; use N — использовать предмет номер N; " +
+        "rest — отдохнуть (+2 HP); monsters — живые монстры; " +
         "shop — товары торговца; buy N — купить товар номер N; " +
         "help — эта подсказка; q — выйти.";
 

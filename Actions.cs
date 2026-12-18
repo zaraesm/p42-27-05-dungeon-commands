@@ -95,4 +95,12 @@ public static class Actions
 
         return game.Shop.Buy(player, number);
     }
+
+    // Отдых: игрок восстанавливает 2 HP, но не выше максимума.
+    public static string Rest(Game game)
+    {
+        Player player = game.Player;
+        player.Heal(2);
+        return "Вы отдохнули. Здоровье: " + player.Health + ".";
+    }
 }
